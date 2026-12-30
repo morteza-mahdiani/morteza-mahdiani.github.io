@@ -1,12 +1,8 @@
 const orbits = document.querySelector(".orbits");
-const toggle = document.querySelector(".motion-toggle");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let started = false;
-let pausedByVisitor = false;
 
 function updateMotion() {
-  toggle.hidden = reducedMotion.matches;
-
   if (reducedMotion.matches) {
     orbits.pauseAnimations();
     orbits.setCurrentTime(0);
@@ -22,20 +18,11 @@ function updateMotion() {
   }
 
   orbits.classList.add("is-animated");
-  if (pausedByVisitor) {
-    orbits.pauseAnimations();
-  } else {
-    orbits.unpauseAnimations();
-  }
-  toggle.textContent = pausedByVisitor ? "Play animation" : "Pause animation";
+  orbits.unpauseAnimations();
 }
 
-if (typeof orbits.pauseAnimations === "function" &&
-    typeof orbits.querySelector("animateMotion").beginElement === "function") {
-  toggle.addEventListener("click", () => {
-    pausedByVisitor = !pausedByVisitor;
-    updateMotion();
-  });
+if (orbits && typeof orbits.pauseAnimations === "function" &&
+    typeof orbits.querySelector("animateMotion")?.beginElement === "function") {
   reducedMotion.addEventListener("change", updateMotion);
   updateMotion();
 }
